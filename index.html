@@ -1,1 +1,190 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Super Quiz 💙</title><style>body{  margin:0;  font-family:Arial, sans-serif;  background:linear-gradient(135deg,#1e90ff,#00bfff);  display:flex;  justify-content:center;  align-items:center;  height:100vh;  color:white;  overflow:hidden;  transition:0.5s;}.card{  background:rgba(255,255,255,0.15);  backdrop-filter:blur(15px);  padding:30px;  border-radius:20px;  width:90%;  max-width:400px;  text-align:center;  box-shadow:0 0 25px rgba(0,0,0,0.2);}button{  width:100%;  padding:14px;  margin:10px 0;  border:none;  border-radius:12px;  font-size:16px;  font-weight:bold;  cursor:pointer;  transition:0.2s;}button:hover{transform:scale(1.05);}.blue-btn{  background:white;  color:#1e90ff;}.error{  background:#ff4d4d !important;  color:white !important;  animation:shake 0.4s;}@keyframes shake{  0%{transform:translateX(0);}  25%{transform:translateX(-8px);}  50%{transform:translateX(8px);}  75%{transform:translateX(-8px);}  100%{transform:translateX(0);}}.confetti{  position:fixed;  top:-20px;  font-size:20px;  animation:fall linear forwards;}@keyframes fall{  to{    transform:translateY(110vh) rotate(1080deg);  }}.result{  font-size:22px;  font-weight:bold;}</style></head><body><div class="card" id="quiz">  <h2>1. Warna apel? 🍎💙</h2>  <button class="blue-btn" onclick="checkAnswer(this,1,'merah')">Merah</button>  <button class="blue-btn" onclick="checkAnswer(this,1,'biru')">Biru</button>  <button class="blue-btn" onclick="checkAnswer(this,1,'hitam')">Hitam</button></div><script>let step=1;function vibrate(){  if(navigator.vibrate){    navigator.vibrate(200);  }}function smallConfetti(){  const emojis=["🎉","✨","💙"];  for(let i=0;i<40;i++){    let c=document.createElement("div");    c.className="confetti";    c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];    c.style.left=Math.random()*100+"vw";    c.style.animationDuration=(Math.random()*2+2)+"s";    document.body.appendChild(c);    setTimeout(()=>c.remove(),3000);  }}function megaConfetti(){  const emojis=["🎉","💖","🎊","✨","💗","🌟"];  for(let i=0;i<150;i++){    let c=document.createElement("div");    c.className="confetti";    c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];    c.style.left=Math.random()*100+"vw";    c.style.fontSize=(Math.random()*20+15)+"px";    c.style.animationDuration=(Math.random()*3+2)+"s";    document.body.appendChild(c);    setTimeout(()=>c.remove(),5000);  }}function checkAnswer(btn,q,val){  if((q===1 && val==='merah')||(q===2 && val==='singa')){    smallConfetti();    step++;    setTimeout(render,500);  }else{    btn.classList.add("error");    vibrate();    setTimeout(()=>btn.classList.remove("error"),400);  }}function render(){  const quiz=document.getElementById("quiz");  if(step===2){    quiz.innerHTML=`    <h2>2. Hewan pemakan daging? 🦁💙</h2>    <button class="blue-btn" onclick="checkAnswer(this,2,'koala')">Koala</button>    <button class="blue-btn" onclick="checkAnswer(this,2,'sapi')">Sapi</button>    <button class="blue-btn" onclick="checkAnswer(this,2,'singa')">Singa</button>    `;  }  if(step===3){    document.body.style.background="linear-gradient(135deg,#ff69b4,#ff1493)";    quiz.innerHTML=`    <h2>Be my valentine? 💖💕</h2>    <button onclick="sure()">Yes 💗</button>    <button onclick="nope()">No 😏</button>    `;  }}function nope(){  const quiz=document.getElementById("quiz");  quiz.innerHTML=`  <h2>Are you sure?? 💞</h2>  <button onclick="final()">Yes 💖</button>  <button onclick="final()">No 💘</button>  `;}function sure(){  final();}function final(){  const quiz=document.getElementById("quiz");  quiz.innerHTML=`  <div class="result">  OKAYYYYYYYYYY 💖🔥<br>  YOU MUST WIN THE PRIZE 🎁🎊  </div>  `;  megaConfetti();}</script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Quiz 💙</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#1e90ff,#00bfff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  overflow:hidden;
+  transition:0.5s;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{transform:scale(1.05);}
+
+.blue-btn{
+  background:white;
+  color:#1e90ff;
+}
+
+.error{
+  background:#ff4d4d !important;
+  color:white !important;
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-8px);}
+  50%{transform:translateX(8px);}
+  75%{transform:translateX(-8px);}
+  100%{transform:translateX(0);}
+}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(1080deg);
+  }
+}
+
+.result{
+  font-size:22px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="quiz">
+  <h2>1. Warna apel? 🍎💙</h2>
+  <button class="blue-btn" onclick="checkAnswer(this,1,'merah')">Merah</button>
+  <button class="blue-btn" onclick="checkAnswer(this,1,'biru')">Biru</button>
+  <button class="blue-btn" onclick="checkAnswer(this,1,'hitam')">Hitam</button>
+</div>
+
+<script>
+let step=1;
+
+function vibrate(){
+  if(navigator.vibrate){
+    navigator.vibrate(200);
+  }
+}
+
+function smallConfetti(){
+  const emojis=["🎉","✨","💙"];
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function megaConfetti(){
+  const emojis=["🎉","💖","🎊","✨","💗","🌟"];
+  for(let i=0;i<150;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=(Math.random()*20+15)+"px";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+function checkAnswer(btn,q,val){
+  if((q===1 && val==='merah')||(q===2 && val==='singa')){
+    smallConfetti();
+    step++;
+    setTimeout(render,500);
+  }else{
+    btn.classList.add("error");
+    vibrate();
+    setTimeout(()=>btn.classList.remove("error"),400);
+  }
+}
+
+function render(){
+  const quiz=document.getElementById("quiz");
+
+  if(step===2){
+    quiz.innerHTML=`
+    <h2>2. Hewan pemakan daging? 🦁💙</h2>
+    <button class="blue-btn" onclick="checkAnswer(this,2,'koala')">Koala</button>
+    <button class="blue-btn" onclick="checkAnswer(this,2,'sapi')">Sapi</button>
+    <button class="blue-btn" onclick="checkAnswer(this,2,'singa')">Singa</button>
+    `;
+  }
+
+  if(step===3){
+    document.body.style.background="linear-gradient(135deg,#ff69b4,#ff1493)";
+    quiz.innerHTML=`
+    <h2>Be my valentine? 💖💕</h2>
+    <button onclick="sure()">Yes 💗</button>
+    <button onclick="nope()">No 😏</button>
+    `;
+  }
+}
+
+function nope(){
+  const quiz=document.getElementById("quiz");
+  quiz.innerHTML=`
+  <h2>Are you sure?? 💞</h2>
+  <button onclick="final()">Yes 💖</button>
+  <button onclick="final()">No 💘</button>
+  `;
+}
+
+function sure(){
+  final();
+}
+
+function final(){
+  const quiz=document.getElementById("quiz");
+  quiz.innerHTML=`
+  <div class="result">
+  OKAYYYYYYYYYY 💖🔥<br>
+  YOU MUST WIN THE PRIZE 🎁🎊
+  </div>
+  `;
+  megaConfetti();
+}
+</script>
+
+</body>
+</html>
